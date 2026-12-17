@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sharebite.controller.RoleSelectionController">
+    <top>
+        <fx:include source="top_bar.fxml"/>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="22">
+            <padding>
+                <Insets top="24" right="40" bottom="24" left="40"/>
+            </padding>
+
+            <VBox alignment="CENTER" spacing="8">
+                <Label text="RESCUE FOOD • FEED HOPE" styleClass="pill-badge"/>
+                <Label text="%role.select.title" styleClass="title-xl"/>
+                <Label text="%app.tagline" styleClass="subtitle"/>
+            </VBox>
+
+            <GridPane hgap="22" vgap="22" alignment="CENTER">
+                <!-- Donor Card -->
+                <VBox fx:id="donorCard" onMouseClicked="#selectDonor" styleClass="role-card"
+                      prefWidth="290" prefHeight="205" spacing="10" alignment="CENTER"
+                      GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="D" styleClass="icon-circle-green"/>
+                    <Label text="%role.donor" styleClass="title-md" style="-fx-text-fill: #059669;"/>
+                    <Label text="%role.donor.desc" wrapText="true" textAlignment="CENTER" styleClass="subtitle" minHeight="40"/>
+                </VBox>
+
+                <!-- Receiver Card -->
+                <VBox fx:id="receiverCard" onMouseClicked="#selectReceiver" styleClass="role-card"
+                      prefWidth="290" prefHeight="205" spacing="10" alignment="CENTER"
+                      GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="R" styleClass="icon-circle-orange"/>
+                    <Label text="%role.receiver" styleClass="title-md" style="-fx-text-fill: #EA580C;"/>
+                    <Label text="%role.receiver.desc" wrapText="true" textAlignment="CENTER" styleClass="subtitle" minHeight="40"/>
+                </VBox>
+
+                <!-- Delivery Card -->
+                <VBox fx:id="deliveryCard" onMouseClicked="#selectDelivery" styleClass="role-card"
+                      prefWidth="290" prefHeight="205" spacing="10" alignment="CENTER"
+                      GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="V" styleClass="icon-circle-teal"/>
+                    <Label text="%role.delivery" styleClass="title-md" style="-fx-text-fill: #0F766E;"/>
+                    <Label text="%role.delivery.desc" wrapText="true" textAlignment="CENTER" styleClass="subtitle" minHeight="40"/>
+                </VBox>
+
+                <!-- Admin Card -->
+                <VBox fx:id="adminCard" onMouseClicked="#selectAdmin" styleClass="role-card"
+                      prefWidth="290" prefHeight="205" spacing="10" alignment="CENTER"
+                      GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="A" styleClass="icon-circle-indigo"/>
+                    <Label text="%role.admin" styleClass="title-md" style="-fx-text-fill: #4338CA;"/>
+                    <Label text="%role.admin.desc" wrapText="true" textAlignment="CENTER" styleClass="subtitle" minHeight="40"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+    </center>
+</BorderPane>

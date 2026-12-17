@@ -1,0 +1,51 @@
+/* Modern Warm Off-White Light Theme */
+.root {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #0F172A;
+}
+
+.card, .role-card, .notification-card, .bento-card, .preview-card {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+    -fx-border-color: rgba(148, 163, 184, 0.24);
+    -fx-border-width: 1px;
+}
+
+.text-field, .password-field, .combo-box, .choice-box, .date-picker, .text-area {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #CBD5E1;
+    -fx-text-fill: #0F172A;
+}
+
+.location-subcard {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-padding: 14px;
+}
+
+.top-bar {
+    -fx-background-color: rgba(255, 255, 255, 0.94);
+    -fx-border-color: rgba(148, 163, 184, 0.22);
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12px 22px;
+}
+
+.table-view .table-row-cell:selected .text,
+.table-view .table-row-cell:selected .label {
+    -fx-fill: #0F172A;
+    -fx-text-fill: #0F172A;
+}
+
+.notif-title {
+    -fx-text-fill: #0F172A;
+}
+
+.notif-msg {
+    -fx-text-fill: #475569;
+}
+
+.splash-bg {
+    -fx-background-color: linear-gradient(to bottom right, #064E3B, #0F172A, #431407);
+}

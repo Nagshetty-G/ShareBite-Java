@@ -1,0 +1,75 @@
+/* Modern Slate-950 Dark Theme */
+.root {
+    -fx-background-color: #020617;
+    -fx-text-fill: #F8FAFC;
+}
+
+.label {
+    -fx-text-fill: #F8FAFC;
+}
+
+.card, .role-card, .notification-card, .bento-card, .preview-card {
+    -fx-background-color: rgba(15, 23, 42, 0.94);
+    -fx-border-color: rgba(148, 163, 184, 0.16);
+    -fx-border-width: 1px;
+}
+
+.location-subcard {
+    -fx-background-color: #0F172A;
+    -fx-border-color: #1E293B;
+    -fx-border-width: 1px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-padding: 14px;
+}
+
+.top-bar {
+    -fx-background-color: rgba(15, 23, 42, 0.96);
+    -fx-border-color: rgba(148, 163, 184, 0.16);
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12px 22px;
+}
+
+.text-field, .password-field, .combo-box, .choice-box, .text-area, .date-picker {
+    -fx-background-color: #0F172A;
+    -fx-text-fill: #F8FAFC;
+    -fx-border-color: #334155;
+}
+
+.combo-box .list-cell, .choice-box .label, .date-picker .text-field {
+    -fx-text-fill: #F8FAFC;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #F8FAFC;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #10B981;
+}
+
+.table-view, .list-view {
+    -fx-background-color: transparent;
+    -fx-control-inner-background: transparent;
+    -fx-text-fill: #F1F5F9;
+}
+
+.table-view .table-row-cell:selected .text,
+.table-view .table-row-cell:selected .label {
+    -fx-fill: #F8FAFC;
+    -fx-text-fill: #F8FAFC;
+}
+
+.notif-title {
+    -fx-text-fill: #F8FAFC;
+}
+
+.notif-msg {
+    -fx-text-fill: #94A3B8;
+}
+
+.splash-bg {
+    -fx-background-color: linear-gradient(to bottom right, #064E3B, #0B1120, #431407);
+}

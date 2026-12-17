@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sharebite.controller.AdminDashboardController">
+    <top>
+        <fx:include source="top_bar.fxml"/>
+    </top>
+
+    <center>
+        <VBox spacing="14">
+            <padding><Insets top="16" right="22" bottom="20" left="22"/></padding>
+
+            <HBox styleClass="role-admin-banner" alignment="CENTER_LEFT" spacing="14">
+                <Label text="A" style="-fx-background-color: rgba(255,255,255,0.22); -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: 900; -fx-min-width: 46; -fx-min-height: 46; -fx-alignment: center; -fx-background-radius: 999;"/>
+                <VBox>
+                    <Label fx:id="dashboardTitleLabel" text="Admin Control Center" styleClass="title-lg" style="-fx-text-fill: white;"/>
+                    <Label text="Verify partners, track live rescues, and audit platform analytics" style="-fx-text-fill: white; -fx-opacity: 0.9;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Refresh All" onAction="#loadDashboardData" minWidth="-Infinity"
+                        style="-fx-background-color: rgba(255,255,255,0.18); -fx-text-fill: white; -fx-font-weight: 700; -fx-background-radius: 999; -fx-padding: 8 16; -fx-cursor: hand;"/>
+            </HBox>
+
+            <!-- 4-Card Bento KPI Header -->
+            <HBox spacing="14">
+                <VBox styleClass="kpi-card-emerald" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="4">
+                    <Label fx:id="mealsSavedLabel" text="0" styleClass="stat-value"/>
+                    <Label text="Total Meals Rescued" styleClass="subtitle"/>
+                </VBox>
+                <VBox styleClass="bento-card" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="4">
+                    <Label fx:id="activeDeliveriesLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #6366F1;"/>
+                    <Label text="Active Deliveries" styleClass="subtitle"/>
+                </VBox>
+                <VBox styleClass="bento-card" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="4">
+                    <Label fx:id="activeDonorsLabel" text="0" styleClass="stat-value"/>
+                    <Label text="Verified Partners" styleClass="subtitle"/>
+                </VBox>
+                <VBox styleClass="kpi-card-tangerine" HBox.hgrow="ALWAYS" alignment="CENTER" spacing="4">
+                    <Label fx:id="pendingApprovalsLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #F97316;"/>
+                    <Label text="Pending Approvals" styleClass="subtitle"/>
+                </VBox>
+            </HBox>
+
+            <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                <!-- Tab 1: User Approvals -->
+                <Tab text="User Approvals">
+                    <VBox spacing="12">
+                        <padding><Insets top="12" right="4" bottom="4" left="4"/></padding>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="bento-card" style="-fx-padding: 12 16;">
+                            <TextField fx:id="userSearchField" promptText="Search name or email..." prefWidth="220"/>
+                            <ToggleButton fx:id="userAllChip" text="All" onAction="#applyUserFilters" styleClass="chip-btn"/>
+                            <ToggleButton fx:id="userPendingChip" text="Pending" onAction="#applyUserFilters" styleClass="chip-btn"/>
+                            <ToggleButton fx:id="userApprovedChip" text="Approved" onAction="#applyUserFilters" styleClass="chip-btn"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Approve Selected" onAction="#handleApproveUser" styleClass="btn-primary" minWidth="-Infinity" style="-fx-background-radius: 999;"/>
+                            <Button text="Reject Selected" onAction="#handleRejectUser" styleClass="btn-accent" minWidth="-Infinity" style="-fx-background-radius: 999;"/>
+                        </HBox>
+
+                        <VBox styleClass="bento-card" VBox.vgrow="ALWAYS" style="-fx-padding: 8;">
+                            <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                                <columns>
+                                    <TableColumn fx:id="colUserId" text="ID" prefWidth="55"/>
+                                    <TableColumn fx:id="colUserName" text="Name" prefWidth="180"/>
+                                    <TableColumn fx:id="colUserEmail" text="Email" prefWidth="210"/>
+                                    <TableColumn fx:id="colUserRole" text="Role" prefWidth="140"/>
+                                    <TableColumn fx:id="colUserStatus" text="Status" prefWidth="125"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </VBox>
+                </Tab>
+
+                <!-- Tab 2: All Donations -->
+                <Tab text="All Donations">
+                    <VBox spacing="12">
+                        <padding><Insets top="12" right="4" bottom="4" left="4"/></padding>
+                        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="bento-card" style="-fx-padding: 12 16;">
+                            <TextField fx:id="donationSearchField" promptText="Search food, donor, receiver..." prefWidth="240"/>
+                            <ToggleButton fx:id="donAllChip" text="All" onAction="#applyDonationFilters" styleClass="chip-btn"/>
+                            <ToggleButton fx:id="donPostedChip" text="Posted" onAction="#applyDonationFilters" styleClass="chip-btn"/>
+                            <ToggleButton fx:id="donClaimedChip" text="Claimed" onAction="#applyDonationFilters" styleClass="chip-btn"/>
+                            <ToggleButton fx:id="donDeliveredChip" text="Delivered" onAction="#applyDonationFilters" styleClass="chip-btn"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="%btn.export_csv" onAction="#handleExportAllCsv" styleClass="btn-primary" minWidth="-Infinity" style="-fx-background-radius: 999;"/>
+                        </HBox>
+
+                        <VBox styleClass="bento-card" VBox.vgrow="ALWAYS" style="-fx-padding: 8;">
+                            <TableView fx:id="allDonationsTable" VBox.vgrow="ALWAYS">
+                                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                                <columns>
+                                    <TableColumn fx:id="colDonId" text="ID" prefWidth="55"/>
+                                    <TableColumn fx:id="colDonFood" text="Food Name" prefWidth="195"/>
+                                    <TableColumn fx:id="colDonDonor" text="Donor" prefWidth="165"/>
+                                    <TableColumn fx:id="colDonReceiver" text="Receiver" prefWidth="165"/>
+                                    <TableColumn fx:id="colDonServings" text="Servings" prefWidth="95"/>
+                                    <TableColumn fx:id="colDonStatus" text="Status" prefWidth="125"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </VBox>
+                </Tab>
+
+                <!-- Tab 3: Impact Analytics -->
+                <Tab text="Impact Chart">
+                    <HBox spacing="16">
+                        <padding><Insets top="12" right="4" bottom="18" left="4"/></padding>
+                        <VBox styleClass="bento-card" HBox.hgrow="ALWAYS" style="-fx-padding: 16 16 24 16;">
+                            <BarChart fx:id="statusChart" title="Donations by Status" legendVisible="false" VBox.vgrow="ALWAYS">
+                                <xAxis><CategoryAxis fx:id="statusXAxis" label="Status"/></xAxis>
+                                <yAxis><NumberAxis fx:id="statusYAxis" label="Count" minorTickVisible="false" tickUnit="1"/></yAxis>
+                            </BarChart>
+                        </VBox>
+                        <VBox styleClass="bento-card" prefWidth="360" style="-fx-padding: 16;">
+                            <PieChart fx:id="impactPieChart" title="Meal Impact Share" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </HBox>
+                </Tab>
+            </TabPane>
+        </VBox>
+    </center>
+</BorderPane>

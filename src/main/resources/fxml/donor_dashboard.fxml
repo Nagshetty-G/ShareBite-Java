@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sharebite.controller.DonorDashboardController">
+    <top>
+        <fx:include source="top_bar.fxml"/>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <!-- Tab 1: Post Surplus Food (Modern 2-Column Bento Grid) -->
+            <Tab text="Post Surplus Food">
+                <ScrollPane fitToWidth="true">
+                    <VBox spacing="18">
+                        <padding><Insets top="18" right="26" bottom="26" left="26"/></padding>
+
+                        <HBox styleClass="role-donor-banner" alignment="CENTER_LEFT" spacing="14">
+                            <Label text="D" style="-fx-background-color: rgba(255,255,255,0.22); -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: 900; -fx-min-width: 46; -fx-min-height: 46; -fx-alignment: center; -fx-background-radius: 999;"/>
+                            <VBox>
+                                <Label fx:id="dashboardTitleLabel" text="Donor Dashboard" styleClass="title-lg" style="-fx-text-fill: white;"/>
+                                <Label text="Drop surplus food in seconds — tracked live to nearby shelters" style="-fx-text-fill: white; -fx-opacity: 0.9;"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- 65% Left Form / 35% Right Live Preview -->
+                        <GridPane hgap="20" vgap="18">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="65"/>
+                                <ColumnConstraints percentWidth="35"/>
+                            </columnConstraints>
+
+                            <!-- LEFT COLUMN (4 Bento Cards) -->
+                            <VBox spacing="16" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <!-- Card 1: What's on the menu? -->
+                                <VBox styleClass="bento-card" spacing="12">
+                                    <HBox spacing="10" alignment="CENTER_LEFT">
+                                        <Label text="01" styleClass="section-num"/>
+                                        <Label text="What's on the menu?" styleClass="title-md"/>
+                                    </HBox>
+
+                                    <VBox spacing="6">
+                                        <Label text="%label.food_name"/>
+                                        <TextField fx:id="foodNameField" promptText="e.g., Veg Pulao &amp; Paneer Butter Masala"/>
+                                    </VBox>
+
+                                    <VBox spacing="8">
+                                        <HBox spacing="12" alignment="CENTER_LEFT">
+                                            <Label text="%label.food_type"/>
+                                            <ChoiceBox fx:id="foodTypeChoice" prefWidth="190"/>
+                                        </HBox>
+                                        <HBox spacing="8">
+                                            <ToggleButton fx:id="chipVeg" text="● Vegetarian" onAction="#selectFoodChipVeg" styleClass="chip-btn"/>
+                                            <ToggleButton fx:id="chipNonVeg" text="▲ Non-Vegetarian" onAction="#selectFoodChipNonVeg" styleClass="chip-btn"/>
+                                            <ToggleButton fx:id="chipVegan" text="✦ Vegan" onAction="#selectFoodChipVegan" styleClass="chip-btn"/>
+                                            <ToggleButton fx:id="chipBakery" text="◆ Bakery &amp; Snacks" onAction="#selectFoodChipBakery" styleClass="chip-btn"/>
+                                        </HBox>
+                                    </VBox>
+
+                                    <VBox spacing="8">
+                                        <Label text="%label.servings"/>
+                                        <TextField fx:id="servingsField" promptText="e.g., 50"/>
+                                        <HBox spacing="8">
+                                            <Button text="25" onAction="#presetQty25" styleClass="chip-btn"/>
+                                            <Button text="50" onAction="#presetQty50" styleClass="chip-btn"/>
+                                            <Button text="100" onAction="#presetQty100" styleClass="chip-btn"/>
+                                            <Button text="150 servings" onAction="#presetQty150" styleClass="chip-btn"/>
+                                        </HBox>
+                                    </VBox>
+                                </VBox>
+
+                                <!-- Card 2: Freshness & Pickup Window -->
+                                <VBox styleClass="bento-card" spacing="12">
+                                    <HBox spacing="10" alignment="CENTER_LEFT">
+                                        <Label text="02" styleClass="section-num"/>
+                                        <Label text="Freshness &amp; Pickup Window" styleClass="title-md"/>
+                                    </HBox>
+
+                                    <HBox spacing="14">
+                                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                            <Label text="Best Before Date"/>
+                                            <DatePicker fx:id="bestBeforeDatePicker" maxWidth="Infinity"/>
+                                        </VBox>
+                                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                                            <Label text="Hours Valid From Now"/>
+                                            <ComboBox fx:id="hoursValidCombo" maxWidth="Infinity"/>
+                                        </VBox>
+                                    </HBox>
+
+                                    <HBox spacing="8">
+                                        <Button text="2 hrs" onAction="#presetHours2" styleClass="chip-btn"/>
+                                        <Button text="4 hrs" onAction="#presetHours4" styleClass="chip-btn"/>
+                                        <Button text="6 hrs" onAction="#presetHours6" styleClass="chip-btn"/>
+                                        <Button text="8 hrs" onAction="#presetHours8" styleClass="chip-btn"/>
+                                    </HBox>
+
+                                    <VBox spacing="8">
+                                        <Label text="%label.pickup_window"/>
+                                        <TextField fx:id="pickupWindowField" promptText="e.g., 7:00 PM - 9:00 PM"/>
+                                        <HBox spacing="8">
+                                            <Button text="Next 2 Hours" onAction="#presetWinNext2" styleClass="chip-btn"/>
+                                            <Button text="7:00 PM - 9:00 PM" onAction="#presetWinEvening" styleClass="chip-btn"/>
+                                            <Button text="9:00 PM - 11:00 PM" onAction="#presetWinNight" styleClass="chip-btn"/>
+                                        </HBox>
+                                    </VBox>
+                                </VBox>
+
+                                <!-- Card 3: Drop Location -->
+                                <VBox styleClass="bento-card" spacing="12">
+                                    <HBox spacing="10" alignment="CENTER_LEFT">
+                                        <Label text="03" styleClass="section-num"/>
+                                        <Label text="Drop Location" styleClass="title-md"/>
+                                    </HBox>
+
+                                    <VBox styleClass="location-subcard" spacing="10">
+                                        <VBox spacing="6">
+                                            <Label text="%label.pickup_address"/>
+                                            <TextField fx:id="pickupAddressField" promptText="Full street address &amp; landmark"/>
+                                        </VBox>
+
+                                        <HBox spacing="10" alignment="BOTTOM_LEFT">
+                                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                                <Label text="Latitude"/>
+                                                <TextField fx:id="latField" text="12.9756"/>
+                                            </VBox>
+                                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                                <Label text="Longitude"/>
+                                                <TextField fx:id="lngField" text="77.6066"/>
+                                            </VBox>
+                                        </HBox>
+
+                                        <HBox spacing="10">
+                                            <Button text="%btn.open_map" onAction="#handlePickOnMap" styleClass="btn-outline"/>
+                                            <Button text="Open in Google Maps" onAction="#handleOpenInGoogleMaps" styleClass="btn-outline"/>
+                                        </HBox>
+                                    </VBox>
+                                </VBox>
+
+                                <!-- Card 4: Safety & Handling -->
+                                <VBox styleClass="bento-card" spacing="12">
+                                    <HBox spacing="10" alignment="CENTER_LEFT">
+                                        <Label text="04" styleClass="section-num"/>
+                                        <Label text="Safety &amp; Handling" styleClass="title-md"/>
+                                    </HBox>
+
+                                    <VBox spacing="6">
+                                        <Label text="Handling Notes"/>
+                                        <TextArea fx:id="notesField" prefRowCount="2" promptText="Containers, allergens, gate instructions..."/>
+                                    </VBox>
+
+                                    <VBox styleClass="safety-box" spacing="8">
+                                        <CheckBox fx:id="safetyFreshCheck" text="Food was prepared hygienically and stored at safe temperature"/>
+                                        <CheckBox fx:id="safetyPackedCheck" text="%label.safety_check"/>
+                                    </VBox>
+
+                                    <Label fx:id="formErrorLabel" styleClass="error-label" wrapText="true" visible="false" managed="false"/>
+
+                                    <Button fx:id="postButton" text="%btn.post_food" onAction="#handlePostDonation"
+                                            styleClass="btn-hero-post" maxWidth="Infinity"/>
+                                </VBox>
+                            </VBox>
+
+                            <!-- RIGHT COLUMN: Live Drop Preview & Impact -->
+                            <VBox spacing="16" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <VBox styleClass="preview-card" spacing="14">
+                                    <HBox alignment="CENTER_LEFT" spacing="8">
+                                        <Label text="LIVE DROP PREVIEW" styleClass="pill-badge"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label fx:id="previewTypeBadge" text="● Vegetarian"
+                                               style="-fx-background-color: rgba(16,185,129,0.16); -fx-text-fill: #059669; -fx-font-weight: 800; -fx-font-size: 11.5px; -fx-padding: 4 10; -fx-background-radius: 999;"/>
+                                    </HBox>
+
+                                    <Label fx:id="previewFoodNameLabel" text="Your Surplus Dish" wrapText="true" styleClass="title-lg"/>
+
+                                    <HBox spacing="8">
+                                        <Label fx:id="previewServingsPill" text="0 Servings"
+                                               style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: 800; -fx-font-size: 12px; -fx-padding: 5 12; -fx-background-radius: 999;"/>
+                                        <Label fx:id="previewExpiryPill" text="Valid for 4 hrs"
+                                               style="-fx-background-color: rgba(249,115,22,0.16); -fx-text-fill: #EA580C; -fx-font-weight: 800; -fx-font-size: 12px; -fx-padding: 5 12; -fx-background-radius: 999;"/>
+                                    </HBox>
+
+                                    <Separator/>
+
+                                    <VBox spacing="6">
+                                        <Label text="PICKUP WINDOW" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-opacity: 0.6;"/>
+                                        <Label fx:id="previewWindowLabel" text="Not set yet" wrapText="true" style="-fx-font-weight: 700;"/>
+                                    </VBox>
+
+                                    <VBox spacing="6">
+                                        <Label text="PICKUP ADDRESS" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-opacity: 0.6;"/>
+                                        <Label fx:id="previewAddressLabel" text="Enter pickup address..." wrapText="true" styleClass="subtitle"/>
+                                    </VBox>
+                                </VBox>
+
+                                <!-- Estimated Impact Bento Pill -->
+                                <VBox styleClass="impact-pill-card" spacing="8">
+                                    <Label text="ESTIMATED IMPACT" style="-fx-font-size: 11px; -fx-font-weight: 900; -fx-text-fill: #059669;"/>
+                                    <Label fx:id="impactMealsLabel" text="0 meals rescued" styleClass="title-md"/>
+                                    <Label fx:id="impactCo2Label" text="~0.0 kg CO2 saved from landfill" styleClass="subtitle"/>
+                                </VBox>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- Tab 2: My Donations & History -->
+            <Tab text="My Donations History">
+                <VBox spacing="16">
+                    <padding><Insets top="18" right="26" bottom="22" left="26"/></padding>
+
+                    <!-- Top Impact KPI Bento Strip -->
+                    <HBox spacing="16">
+                        <VBox styleClass="bento-card" HBox.hgrow="ALWAYS" spacing="4">
+                            <Label text="TOTAL DROPS" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-opacity: 0.65;"/>
+                            <Label fx:id="kpiTotalDropsLabel" text="0" styleClass="stat-value"/>
+                            <Label text="Surplus listings created" styleClass="subtitle"/>
+                        </VBox>
+                        <VBox styleClass="bento-card" HBox.hgrow="ALWAYS" spacing="4">
+                            <Label text="SERVINGS SHARED" style="-fx-font-size: 11px; -fx-font-weight: 800; -fx-opacity: 0.65;"/>
+                            <Label fx:id="kpiServingsSharedLabel" text="0" styleClass="stat-value" style="-fx-text-fill: #F97316;"/>
+                            <Label text="Total meals offered" styleClass="subtitle"/>
+                        </VBox>
+                        <VBox styleClass="kpi-card-emerald" HBox.hgrow="ALWAYS" spacing="4">
+                            <Label text="MEALS CLAIMED" style="-fx-font-size: 11px; -fx-font-weight: 900; -fx-text-fill: #059669;"/>
+                            <Label fx:id="kpiMealsClaimedLabel" text="0" styleClass="stat-value"/>
+                            <Label text="Drops claimed by shelters" styleClass="subtitle"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Modern Toolbar & Quick Filter Chips -->
+                    <VBox styleClass="bento-card" spacing="12">
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <Label text="Your Posted Donations" styleClass="title-md"/>
+                            <TextField fx:id="historySearchField" promptText="Search dish or receiver..." prefWidth="230"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="Refresh" onAction="#loadDonorDonations" styleClass="btn-outline" style="-fx-background-radius: 999; -fx-border-radius: 999;"/>
+                            <Button text="Cancel Selected" onAction="#handleCancelSelected" styleClass="btn-accent" style="-fx-background-radius: 999;"/>
+                            <Button text="%btn.export_csv" onAction="#handleExportCsv" styleClass="btn-primary" style="-fx-background-radius: 999;"/>
+                        </HBox>
+
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <ToggleButton fx:id="filterAllChip" text="All" onAction="#applyHistoryFilters" styleClass="chip-btn"/>
+                            <ToggleButton fx:id="filterPostedChip" text="Posted" onAction="#applyHistoryFilters" styleClass="chip-btn"/>
+                            <ToggleButton fx:id="filterClaimedChip" text="Claimed" onAction="#applyHistoryFilters" styleClass="chip-btn"/>
+                            <ToggleButton fx:id="filterCancelledChip" text="Cancelled" onAction="#applyHistoryFilters" styleClass="chip-btn"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Clean Bento Table Container -->
+                    <VBox styleClass="bento-card" VBox.vgrow="ALWAYS" style="-fx-padding: 8;">
+                        <TableView fx:id="donationsTable" VBox.vgrow="ALWAYS">
+                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                            <columns>
+                                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                                <TableColumn fx:id="colFood" text="Food Name" prefWidth="190"/>
+                                <TableColumn fx:id="colType" text="Type" prefWidth="130"/>
+                                <TableColumn fx:id="colServings" text="Servings" prefWidth="110"/>
+                                <TableColumn fx:id="colBestBefore" text="Best Before" prefWidth="150"/>
+                                <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                                <TableColumn fx:id="colReceiver" text="Claimed By" prefWidth="170"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </Tab>
+
+            <!-- Tab 3: Notifications -->
+            <Tab text="%label.notifications">
+                <VBox spacing="12">
+                    <padding><Insets top="16" right="20" bottom="16" left="20"/></padding>
+                    <ListView fx:id="notificationsList" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

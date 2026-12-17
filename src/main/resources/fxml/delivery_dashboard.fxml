@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sharebite.controller.DeliveryDashboardController">
+    <top>
+        <fx:include source="top_bar.fxml"/>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding><Insets top="12" right="18" bottom="14" left="18"/></padding>
+
+            <!-- Header Banner + Available Toggle + Live GPS Status -->
+            <HBox styleClass="role-delivery-banner" alignment="CENTER_LEFT" spacing="14">
+                <Label text="V" style="-fx-background-color: rgba(255,255,255,0.22); -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: 900; -fx-min-width: 44; -fx-min-height: 44; -fx-alignment: center; -fx-background-radius: 999;"/>
+                <VBox>
+                    <Label fx:id="dashboardTitleLabel" text="Delivery Partner Dashboard" styleClass="title-lg" style="-fx-text-fill: white;"/>
+                    <Label fx:id="liveLocationLabel" text="Live GPS Active • (12.971600, 77.594600)" style="-fx-text-fill: white; -fx-opacity: 0.92; -fx-font-size: 12.5px;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <ToggleButton fx:id="liveShareCheck" text="Auto-Share (10s)" onAction="#handleToggleLiveShare"
+                              styleClass="pill-toggle" style="-fx-text-fill: white;"/>
+                <ToggleButton fx:id="availableToggle" text="Available for Pickups" onAction="#handleToggleAvailability"
+                              styleClass="pill-toggle" style="-fx-text-fill: white;"/>
+                <Button fx:id="detectGpsBtn" text="Detect Live GPS" onAction="#handleDetectLiveGps"
+                        style="-fx-background-color: rgba(255,255,255,0.20); -fx-text-fill: white; -fx-font-weight: 700; -fx-background-radius: 999; -fx-padding: 7 14; -fx-cursor: hand;"/>
+            </HBox>
+
+            <!-- Split-Screen Zomato Live Workspace (40% Left Panel / 60% Right Live Map) -->
+            <HBox spacing="14" VBox.vgrow="ALWAYS">
+                <!-- LEFT PANEL: Active Delivery + Open Tasks / Notifications -->
+                <VBox fx:id="leftPanel" prefWidth="440" minWidth="380" maxWidth="480" spacing="10">
+                    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                        <Tab text="Live Deliveries">
+                            <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                                <VBox spacing="14">
+                                    <padding><Insets top="10" right="6" bottom="14" left="2"/></padding>
+
+                                    <!-- Zomato-Style Active Delivery Tracking Card -->
+                                    <VBox fx:id="activeOrderCard" styleClass="bento-card" spacing="12" visible="false" managed="false"
+                                          style="-fx-border-color: #10B981; -fx-border-width: 1.5;">
+                                        <HBox alignment="CENTER_LEFT" spacing="8">
+                                            <Label text="ACTIVE DELIVERY" styleClass="pill-badge"/>
+                                            <Region HBox.hgrow="ALWAYS"/>
+                                            <Label fx:id="activeEtaLabel" text="~6 mins"
+                                                   style="-fx-background-color: rgba(249,115,22,0.16); -fx-text-fill: #EA580C; -fx-font-weight: 800; -fx-font-size: 12px; -fx-padding: 4 10; -fx-background-radius: 999;"/>
+                                        </HBox>
+
+                                        <HBox alignment="CENTER_LEFT" spacing="8">
+                                            <Label fx:id="activeFoodLabel" text="Chicken Biryani" styleClass="title-md"/>
+                                            <Region HBox.hgrow="ALWAYS"/>
+                                            <Label fx:id="activeServingsLabel" text="50 meals"
+                                                   style="-fx-background-color: rgba(16,185,129,0.14); -fx-text-fill: #059669; -fx-font-weight: 800; -fx-font-size: 11.5px; -fx-padding: 3 10; -fx-background-radius: 999;"/>
+                                        </HBox>
+
+                                        <!-- Vertical Route Timeline -->
+                                        <VBox spacing="6" styleClass="location-subcard">
+                                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                                <Label text="●" style="-fx-text-fill: #10B981; -fx-font-size: 13px;"/>
+                                                <Label fx:id="activePickupLabel" text="Pickup: MG Road" wrapText="true" style="-fx-font-weight: 700; -fx-font-size: 12.5px;"/>
+                                            </HBox>
+                                            <Label text="│" style="-fx-padding: 0 0 0 3; -fx-opacity: 0.4;"/>
+                                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                                <Label text="▼" style="-fx-text-fill: #EF4444; -fx-font-size: 12px;"/>
+                                                <Label fx:id="activeDropLabel" text="Drop: Indiranagar" wrapText="true" style="-fx-font-weight: 700; -fx-font-size: 12.5px;"/>
+                                            </HBox>
+                                        </VBox>
+
+                                        <!-- 3-Stage Zomato Stepper -->
+                                        <HBox spacing="6" alignment="CENTER">
+                                            <Label fx:id="step1Label" text="1. Heading" maxWidth="Infinity" HBox.hgrow="ALWAYS" alignment="CENTER"
+                                                   style="-fx-padding: 6 8; -fx-background-radius: 999; -fx-font-size: 11px; -fx-font-weight: 800;"/>
+                                            <Label fx:id="step2Label" text="2. Picked Up" maxWidth="Infinity" HBox.hgrow="ALWAYS" alignment="CENTER"
+                                                   style="-fx-padding: 6 8; -fx-background-radius: 999; -fx-font-size: 11px; -fx-font-weight: 800;"/>
+                                            <Label fx:id="step3Label" text="3. Delivering" maxWidth="Infinity" HBox.hgrow="ALWAYS" alignment="CENTER"
+                                                   style="-fx-padding: 6 8; -fx-background-radius: 999; -fx-font-size: 11px; -fx-font-weight: 800;"/>
+                                        </HBox>
+
+                                        <Label fx:id="gpsSyncStatusLabel" text="Live GPS Active • Updating every 10s"
+                                               style="-fx-font-size: 11.5px; -fx-text-fill: #10B981; -fx-font-weight: 700;"/>
+
+                                        <HBox spacing="8">
+                                            <Button fx:id="activeStageActionBtn" text="Arrived at Pickup" onAction="#handleAdvanceActiveStage"
+                                                    styleClass="btn-hero-post" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                                            <Button text="Navigate in Google Maps" onAction="#handleNavigateActive" styleClass="btn-accent" minWidth="-Infinity"
+                                                    style="-fx-background-radius: 999; -fx-padding: 12 16;"/>
+                                        </HBox>
+                                    </VBox>
+
+                                    <!-- Open Pickup Tasks Section -->
+                                    <HBox alignment="CENTER_LEFT" spacing="8">
+                                        <Label text="Open Pickup Tasks" styleClass="title-md"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Button text="Refresh" onAction="#loadTasks" styleClass="btn-outline"
+                                                style="-fx-padding: 5 12; -fx-background-radius: 999; -fx-border-radius: 999;"/>
+                                    </HBox>
+
+                                    <VBox fx:id="openTasksContainer" spacing="12"/>
+                                </VBox>
+                            </ScrollPane>
+                        </Tab>
+
+                        <Tab text="%label.notifications">
+                            <ListView fx:id="notificationsList"/>
+                        </Tab>
+                    </TabPane>
+                </VBox>
+
+                <!-- RIGHT PANEL: Embedded Live Zomato Tracking Map (~60% width) -->
+                <VBox styleClass="bento-card" HBox.hgrow="ALWAYS" spacing="8" style="-fx-padding: 10;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="ShareBite Live Tracking Map" styleClass="title-md"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Recenter GPS" onAction="#handleRecenterMap" styleClass="btn-outline" minWidth="-Infinity"
+                                style="-fx-padding: 5 12; -fx-background-radius: 999; -fx-border-radius: 999;"/>
+                        <Button text="GPS Simulator" onAction="#handleToggleSimulator" styleClass="chip-btn"/>
+                        <Button fx:id="expandMapBtn" text="Expand Map" onAction="#handleToggleExpandMap" styleClass="btn-primary"
+                                style="-fx-padding: 6 14; -fx-background-radius: 999;"/>
+                    </HBox>
+
+                    <!-- Collapsible Demo / Manual GPS Simulator -->
+                    <HBox fx:id="simulatorBar" spacing="8" alignment="CENTER_LEFT" styleClass="location-subcard"
+                          visible="false" managed="false" style="-fx-padding: 8 12;">
+                        <Label text="Lat:" style="-fx-font-weight: 700;"/>
+                        <TextField fx:id="simLatField" text="12.9716" prefWidth="95"/>
+                        <Label text="Lng:" style="-fx-font-weight: 700;"/>
+                        <TextField fx:id="simLngField" text="77.5946" prefWidth="95"/>
+                        <Button text="Set GPS" onAction="#handleApplySimulatedGps" styleClass="btn-outline" style="-fx-padding: 6 12;"/>
+                        <Button text="Simulate Rider Movement" onAction="#handleSimulateMovement" styleClass="btn-accent" style="-fx-padding: 6 14;"/>
+                    </HBox>
+
+                    <WebView fx:id="liveMapWebView" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

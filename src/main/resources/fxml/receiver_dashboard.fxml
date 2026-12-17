@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sharebite.controller.ReceiverDashboardController">
+    <top>
+        <fx:include source="top_bar.fxml"/>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            <!-- Tab 1: Modern Food Drop Feed -->
+            <Tab text="Available Surplus Food">
+                <VBox spacing="14">
+                    <padding><Insets top="16" right="22" bottom="18" left="22"/></padding>
+
+                    <HBox styleClass="role-receiver-banner" alignment="CENTER_LEFT" spacing="14">
+                        <Label text="R" style="-fx-background-color: rgba(255,255,255,0.22); -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: 900; -fx-min-width: 46; -fx-min-height: 46; -fx-alignment: center; -fx-background-radius: 999;"/>
+                        <VBox>
+                            <Label fx:id="dashboardTitleLabel" text="Receiver Dashboard" styleClass="title-lg" style="-fx-text-fill: white;"/>
+                            <Label text="Fresh surplus food drops near you — sorted nearest-first" style="-fx-text-fill: white; -fx-opacity: 0.9;"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Filters Toolbar -->
+                    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="bento-card" style="-fx-padding: 12 16;">
+                        <TextField fx:id="searchField" promptText="Search food name..." prefWidth="190"/>
+                        <ComboBox fx:id="foodTypeFilter" prefWidth="135"/>
+                        <TextField fx:id="maxDistanceField" promptText="Max km (e.g. 15)" prefWidth="125"/>
+                        <TextField fx:id="minServingsField" promptText="Min servings" prefWidth="115"/>
+                        <Button text="Apply Filters" onAction="#handleFilter" styleClass="btn-primary" minWidth="-Infinity"/>
+                        <Button text="%btn.open_map" onAction="#handleOpenMap" styleClass="btn-outline" minWidth="-Infinity"/>
+                    </HBox>
+
+                    <!-- Food Drop Cards Feed -->
+                    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                        <FlowPane fx:id="availableCardsContainer" hgap="16" vgap="16">
+                            <padding><Insets top="4" right="4" bottom="12" left="4"/></padding>
+                        </FlowPane>
+                    </ScrollPane>
+                </VBox>
+            </Tab>
+
+            <!-- Tab 2: My Claims & Live Order Tracker -->
+            <Tab text="My Claims &amp; Confirm Receipt">
+                <VBox spacing="14">
+                    <padding><Insets top="16" right="22" bottom="18" left="22"/></padding>
+
+                    <!-- Zomato-Style Live Receiver Tracker + Mini Map -->
+                    <HBox fx:id="receiverTrackerCard" styleClass="bento-card" spacing="16" visible="false" managed="false"
+                          style="-fx-border-color: #10B981; -fx-border-width: 1.5; -fx-padding: 14;">
+                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="LIVE ORDER TRACKER" styleClass="pill-badge"/>
+                                <Label fx:id="trackerFoodLabel" text="Chicken Biryani" styleClass="title-md"/>
+                            </HBox>
+                            <HBox spacing="8">
+                                <Label fx:id="recStep1" text="1. Claimed" maxWidth="Infinity" HBox.hgrow="ALWAYS" alignment="CENTER"
+                                       style="-fx-padding: 6 10; -fx-background-radius: 999; -fx-font-size: 11.5px; -fx-font-weight: 800;"/>
+                                <Label fx:id="recStep2" text="2. Rider Assigned" maxWidth="Infinity" HBox.hgrow="ALWAYS" alignment="CENTER"
+                                       style="-fx-padding: 6 10; -fx-background-radius: 999; -fx-font-size: 11.5px; -fx-font-weight: 800;"/>
+                                <Label fx:id="recStep3" text="3. Picked Up" maxWidth="Infinity" HBox.hgrow="ALWAYS" alignment="CENTER"
+                                       style="-fx-padding: 6 10; -fx-background-radius: 999; -fx-font-size: 11.5px; -fx-font-weight: 800;"/>
+                                <Label fx:id="recStep4" text="4. Arriving / Delivered" maxWidth="Infinity" HBox.hgrow="ALWAYS" alignment="CENTER"
+                                       style="-fx-padding: 6 10; -fx-background-radius: 999; -fx-font-size: 11.5px; -fx-font-weight: 800;"/>
+                            </HBox>
+                            <Label fx:id="trackerDetailLabel" text="Waiting for volunteer rider assignment..." styleClass="subtitle"/>
+                        </VBox>
+                        <WebView fx:id="receiverMapWebView" prefWidth="280" prefHeight="145" minWidth="260"/>
+                    </HBox>
+
+                    <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 4 0;">
+                        <Label text="Claimed Donations" styleClass="title-md"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Refresh" onAction="#loadClaimedDonations" styleClass="btn-outline" minWidth="-Infinity"/>
+                        <Button text="%btn.confirm_receipt" onAction="#handleConfirmReceipt" styleClass="btn-primary" minWidth="-Infinity"/>
+                    </HBox>
+
+                    <VBox styleClass="bento-card" VBox.vgrow="ALWAYS" style="-fx-padding: 8;">
+                        <TableView fx:id="claimedTable" VBox.vgrow="ALWAYS">
+                            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                            <columns>
+                                <TableColumn fx:id="colClaimId" text="ID" prefWidth="50"/>
+                                <TableColumn fx:id="colClaimFood" text="Food Name" prefWidth="200"/>
+                                <TableColumn fx:id="colClaimServings" text="Servings" prefWidth="100"/>
+                                <TableColumn fx:id="colClaimDonor" text="Donor" prefWidth="180"/>
+                                <TableColumn fx:id="colClaimStatus" text="Status" prefWidth="140"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <!-- Feedback Box -->
+                    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="bento-card" style="-fx-padding: 12 16;">
+                        <Label text="Rate Delivery (1-5):" minWidth="-Infinity"/>
+                        <ComboBox fx:id="ratingCombo" prefWidth="80"/>
+                        <TextField fx:id="feedbackField" promptText="Optional feedback comment..." HBox.hgrow="ALWAYS"/>
+                        <Button text="Submit Feedback" onAction="#handleSubmitFeedback" styleClass="btn-accent" minWidth="-Infinity"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <Tab text="%label.notifications">
+                <VBox spacing="12">
+                    <padding><Insets top="16" right="22" bottom="16" left="22"/></padding>
+                    <ListView fx:id="notificationsList" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

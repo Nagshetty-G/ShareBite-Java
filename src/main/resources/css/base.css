@@ -1,0 +1,444 @@
+/* ShareBite Modern Gen-Z Base Stylesheet */
+.root {
+    -fx-font-family: "Segoe UI Variable", "Segoe UI", "Noto Sans", sans-serif;
+    -fx-font-size: 14px;
+}
+
+.title-xl {
+    -fx-font-size: 34px;
+    -fx-font-weight: 800;
+}
+
+.title-lg {
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+}
+
+.title-md {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+}
+
+.subtitle {
+    -fx-font-size: 13.5px;
+    -fx-opacity: 0.78;
+}
+
+.pill-badge {
+    -fx-background-color: rgba(16, 185, 129, 0.14);
+    -fx-text-fill: #059669;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+    -fx-padding: 5px 14px;
+    -fx-background-radius: 999px;
+}
+
+.icon-circle-green {
+    -fx-background-color: linear-gradient(to bottom right, #10B981, #059669);
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-min-width: 54px;
+    -fx-min-height: 54px;
+    -fx-max-width: 54px;
+    -fx-max-height: 54px;
+    -fx-alignment: center;
+    -fx-background-radius: 999px;
+    -fx-effect: dropshadow(gaussian, rgba(16,185,129,0.35), 14, 0, 0, 4);
+}
+
+.icon-circle-orange {
+    -fx-background-color: linear-gradient(to bottom right, #F97316, #EA580C);
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-min-width: 54px;
+    -fx-min-height: 54px;
+    -fx-max-width: 54px;
+    -fx-max-height: 54px;
+    -fx-alignment: center;
+    -fx-background-radius: 999px;
+    -fx-effect: dropshadow(gaussian, rgba(249,115,22,0.35), 14, 0, 0, 4);
+}
+
+.icon-circle-teal {
+    -fx-background-color: linear-gradient(to bottom right, #14B8A6, #0F766E);
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-min-width: 54px;
+    -fx-min-height: 54px;
+    -fx-max-width: 54px;
+    -fx-max-height: 54px;
+    -fx-alignment: center;
+    -fx-background-radius: 999px;
+    -fx-effect: dropshadow(gaussian, rgba(20,184,166,0.35), 14, 0, 0, 4);
+}
+
+.icon-circle-indigo {
+    -fx-background-color: linear-gradient(to bottom right, #6366F1, #4338CA);
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-min-width: 54px;
+    -fx-min-height: 54px;
+    -fx-max-width: 54px;
+    -fx-max-height: 54px;
+    -fx-alignment: center;
+    -fx-background-radius: 999px;
+    -fx-effect: dropshadow(gaussian, rgba(99,102,241,0.35), 14, 0, 0, 4);
+}
+
+.card {
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-padding: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 18, 0, 0, 6);
+}
+
+.role-card {
+    -fx-background-radius: 22px;
+    -fx-border-radius: 22px;
+    -fx-padding: 24px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.09), 20, 0, 0, 6);
+}
+
+.role-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.28), 26, 0, 0, 10);
+}
+
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #10B981, #059669);
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-background-radius: 12px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.25), 10, 0, 0, 3);
+}
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #059669, #047857);
+}
+
+.btn-accent {
+    -fx-background-color: linear-gradient(to right, #F97316, #EA580C);
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-background-radius: 12px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(249, 115, 22, 0.25), 10, 0, 0, 3);
+}
+.btn-accent:hover {
+    -fx-background-color: linear-gradient(to right, #EA580C, #C2410C);
+}
+
+.btn-outline {
+    -fx-background-color: transparent;
+    -fx-border-color: #10B981;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-text-fill: #059669;
+    -fx-font-weight: 700;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+.btn-outline:hover {
+    -fx-background-color: rgba(16, 185, 129, 0.10);
+}
+
+.btn-floating-ai {
+    -fx-background-color: linear-gradient(to right, #10B981, #F97316);
+    -fx-text-fill: white;
+    -fx-font-weight: 800;
+    -fx-background-radius: 999px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(249, 115, 22, 0.35), 14, 0, 0, 4);
+}
+
+.text-field, .password-field, .combo-box, .choice-box, .date-picker {
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-border-width: 1.5px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13.5px;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused, .choice-box:focused, .date-picker:focused {
+    -fx-border-color: #10B981;
+    -fx-border-width: 2px;
+}
+
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0 4px 0 0;
+}
+
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 12px 12px 0;
+}
+
+.text-area {
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-border-width: 1.5px;
+    -fx-padding: 6px;
+    -fx-font-size: 13.5px;
+}
+.text-area:focused {
+    -fx-border-color: #10B981;
+    -fx-border-width: 2px;
+}
+.text-area .scroll-pane,
+.text-area .scroll-pane .viewport,
+.text-area .scroll-pane .content {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+}
+
+/* Bento Cards & Section Numbers */
+.bento-card {
+    -fx-background-radius: 20px;
+    -fx-border-radius: 20px;
+    -fx-padding: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 18, 0, 0, 5);
+}
+
+.section-num {
+    -fx-background-color: rgba(16, 185, 129, 0.14);
+    -fx-text-fill: #059669;
+    -fx-font-weight: 900;
+    -fx-font-size: 12px;
+    -fx-padding: 4px 10px;
+    -fx-background-radius: 999px;
+}
+
+/* Interactive Quick-Select Pill Chips */
+.chip-btn {
+    -fx-background-color: rgba(148, 163, 184, 0.14);
+    -fx-text-fill: inherit;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+    -fx-background-radius: 999px;
+    -fx-border-radius: 999px;
+    -fx-border-color: rgba(148, 163, 184, 0.30);
+    -fx-border-width: 1px;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+}
+.chip-btn:hover {
+    -fx-background-color: rgba(16, 185, 129, 0.16);
+    -fx-border-color: #10B981;
+}
+.chip-btn-active {
+    -fx-background-color: #10B981;
+    -fx-text-fill: white;
+    -fx-border-color: #059669;
+}
+
+/* Highlighted Soft-Emerald Safety Verification Box */
+.safety-box {
+    -fx-background-color: rgba(16, 185, 129, 0.09);
+    -fx-border-color: rgba(16, 185, 129, 0.45);
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+    -fx-padding: 14px;
+}
+
+/* Full-Width Hero Post Button */
+.btn-hero-post {
+    -fx-background-color: linear-gradient(to right, #10B981, #0D9488);
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: 800;
+    -fx-background-radius: 999px;
+    -fx-padding: 13px 26px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.36), 16, 0, 0, 5);
+}
+.btn-hero-post:hover {
+    -fx-background-color: linear-gradient(to right, #059669, #0F766E);
+}
+
+/* Live Drop Preview & Impact Cards */
+.preview-card {
+    -fx-background-radius: 22px;
+    -fx-border-radius: 22px;
+    -fx-padding: 22px;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.16), 22, 0, 0, 8);
+}
+
+.impact-pill-card {
+    -fx-background-color: linear-gradient(to bottom right, rgba(16, 185, 129, 0.14), rgba(249, 115, 22, 0.12));
+    -fx-border-color: rgba(16, 185, 129, 0.35);
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 18px;
+    -fx-background-radius: 18px;
+    -fx-padding: 16px;
+}
+
+/* Modern Pill TabPane */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: transparent;
+}
+.tab-pane .tab-header-area {
+    -fx-padding: 6px 18px 8px 18px;
+}
+.tab-pane .tab {
+    -fx-background-color: rgba(148, 163, 184, 0.15);
+    -fx-background-radius: 999px;
+    -fx-padding: 6px 18px;
+    -fx-margin: 0 6px 0 0;
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: #10B981;
+}
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+}
+.tab-pane .tab .tab-label {
+    -fx-font-weight: 600;
+}
+.tab-pane .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+/* Modern TableView */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+.table-view .column-header-background {
+    -fx-background-color: transparent;
+}
+.table-view .column-header {
+    -fx-background-color: rgba(16, 185, 129, 0.08);
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: rgba(148, 163, 184, 0.20);
+    -fx-padding: 12px 10px;
+    -fx-font-weight: 800;
+}
+.table-view .table-cell {
+    -fx-border-width: 0;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 10px;
+}
+.table-view .table-row-cell {
+    -fx-cell-size: 54px;
+    -fx-background-color: transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: rgba(148, 163, 184, 0.14);
+}
+.table-view .table-row-cell:hover {
+    -fx-background-color: rgba(16, 185, 129, 0.06);
+}
+.table-view .table-row-cell:selected {
+    -fx-background-color: rgba(16, 185, 129, 0.12);
+    -fx-border-color: #10B981 rgba(148,163,184,0.14) rgba(148,163,184,0.14) #10B981;
+    -fx-border-width: 0 0 1 4;
+}
+.table-view .table-row-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.kpi-card-emerald {
+    -fx-background-color: linear-gradient(to bottom right, rgba(16, 185, 129, 0.14), rgba(5, 150, 105, 0.06));
+    -fx-border-color: rgba(16, 185, 129, 0.40);
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-padding: 18px 20px;
+}
+
+/* Sleek ProgressBar */
+.progress-bar {
+    -fx-pref-height: 10px;
+}
+.progress-bar .track {
+    -fx-background-color: rgba(255, 255, 255, 0.16);
+    -fx-background-radius: 999px;
+}
+.progress-bar .bar {
+    -fx-background-color: linear-gradient(to right, #34D399, #F97316);
+    -fx-background-radius: 999px;
+    -fx-background-insets: 0;
+}
+
+.error-label {
+    -fx-text-fill: #EF4444;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 700;
+}
+
+.stat-value {
+    -fx-font-size: 32px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #10B981;
+}
+
+/* Gen-Z Pill Toggle Switch */
+.pill-toggle {
+    -fx-background-color: rgba(148, 163, 184, 0.22);
+    -fx-text-fill: inherit;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+    -fx-background-radius: 999px;
+    -fx-border-radius: 999px;
+    -fx-border-color: rgba(255, 255, 255, 0.28);
+    -fx-border-width: 1px;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+}
+.pill-toggle:selected {
+    -fx-background-color: #84CC16;
+    -fx-text-fill: #052E16;
+    -fx-border-color: #BEF264;
+}
+
+.kpi-card-tangerine {
+    -fx-background-color: linear-gradient(to bottom right, rgba(249, 115, 22, 0.16), rgba(234, 88, 12, 0.06));
+    -fx-border-color: rgba(249, 115, 22, 0.42);
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-padding: 18px 20px;
+}
+
+.default-color0.chart-bar {
+    -fx-bar-fill: linear-gradient(to top, #10B981, #84CC16);
+}
+
+/* Floating Notification Cards */
+.notification-list, .notification-list .virtual-flow, .notification-list .clipped-container, .notification-list .sheet {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 6px;
+}
+
+.notification-list .list-cell:filled:selected,
+.notification-list .list-cell:filled:selected:focused {
+    -fx-background-color: transparent;
+}
+
+.notification-card {
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.10), 16, 0, 0, 5);
+}

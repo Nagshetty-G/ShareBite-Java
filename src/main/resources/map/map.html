@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>ShareBite Live Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <style>
+        html, body, #map { height: 100%; width: 100%; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body.dark-map .leaflet-tile-pane {
+            filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(92%);
+        }
+        #offlineBanner {
+            display: none; position: absolute; inset: 0; background: #F4F7F5;
+            color: #1E293B; align-items: center; justify-content: center;
+            flex-direction: column; z-index: 9999; text-align: center; padding: 24px;
+        }
+        /* Custom Zomato-style Markers */
+        .rider-pin-wrap { position: relative; width: 38px; height: 38px; }
+        .rider-halo {
+            position: absolute; inset: 0; border-radius: 50%;
+            background: rgba(16, 185, 129, 0.40);
+            animation: pulseHalo 1.6s infinite ease-out;
+        }
+        .rider-badge {
+            position: absolute; top: 5px; left: 5px; width: 28px; height: 28px;
+            border-radius: 50%; background: linear-gradient(135deg, #0F766E, #F97316);
+            color: #fff; font-weight: 900; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+            border: 2.5px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,0.35);
+        }
+        @keyframes pulseHalo {
+            0% { transform: scale(0.8); opacity: 0.9; }
+            100% { transform: scale(1.75); opacity: 0; }
+        }
+        .pickup-badge {
+            width: 30px; height: 30px; border-radius: 50%;
+            background: #10B981; color: #fff; font-weight: 900; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+            border: 2.5px solid #fff; box-shadow: 0 3px 10px rgba(16,185,129,0.5);
+        }
+        .drop-badge {
+            width: 30px; height: 30px; border-radius: 50%;
+            background: #EF4444; color: #fff; font-weight: 900; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+            border: 2.5px solid #fff; box-shadow: 0 3px 10px rgba(239,68,68,0.5);
+        }
+        .pin-label {
+            font-weight: 700; font-size: 11.5px; padding: 3px 8px; border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+        }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<div id="offlineBanner">
+    <h2>Map needs internet</h2>
+    <p>Map tiles require an active internet connection.<br/>
+       You can still use manual Latitude/Longitude coordinates, and the rest of ShareBite works offline!</p>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    let leafletMap, googleMap, pickedMarker, userMarker;
+    let riderPin, pickupPin, dropPin, leg1Line, leg2Line;
+    let lastRiderLat = 12.9716, lastRiderLng = 77.5946;
+    let usingGoogle = false;
+
+    function showOffline() {
+        document.getElementById('offlineBanner').style.display = 'flex';
+    }
+
+    function notifyJava(lat, lng) {
+        if (window.javaBridge && window.javaBridge.onMapClicked) {
+            window.javaBridge.onMapClicked(parseFloat(lat), parseFloat(lng));
+        }
+    }
+
+    window.setDarkMode = function (isDark) {
+        document.body.classList.toggle('dark-map', !!isDark);
+    };
+
+    if (typeof L === 'undefined') {
+        showOffline();
+    } else {
+        L.Browser.any3d = false;
+        leafletMap = L.map('map', {
+            fadeAnimation: false,
+            zoomAnimation: false,
+            markerZoomAnimation: false
+        }).setView([12.9716, 77.5946], 13);
+
+        const tiles = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+            maxZoom: 19,
+            attribution: 'Tiles © Esri & OpenStreetMap contributors'
+        });
+        tiles.on('tileerror', () => {
+            if (!navigator.onLine) showOffline();
+        });
+        tiles.addTo(leafletMap);
+
+        setTimeout(() => leafletMap && leafletMap.invalidateSize(true), 300);
+        setTimeout(() => leafletMap && leafletMap.invalidateSize(true), 800);
+        window.addEventListener('resize', () => leafletMap && leafletMap.invalidateSize(true));
+
+        leafletMap.on('click', function (e) {
+            const lat = e.latlng.lat.toFixed(6);
+            const lng = e.latlng.lng.toFixed(6);
+            if (pickedMarker) leafletMap.removeLayer(pickedMarker);
+            pickedMarker = L.marker([lat, lng]).addTo(leafletMap)
+                .bindPopup('Selected: ' + lat + ', ' + lng).openPopup();
+            notifyJava(lat, lng);
+        });
+    }
+
+    window.refreshMapSize = function () {
+        if (leafletMap) setTimeout(() => leafletMap.invalidateSize(true), 120);
+    };
+
+    window.updateRiderPin = function (lat, lng) {
+        lastRiderLat = lat;
+        lastRiderLng = lng;
+        if (!leafletMap || typeof L === 'undefined') return;
+        const icon = L.divIcon({
+            className: '',
+            html: '<div class="rider-pin-wrap"><div class="rider-halo"></div><div class="rider-badge">R</div></div>',
+            iconSize: [38, 38],
+            iconAnchor: [19, 19]
+        });
+        if (riderPin) {
+            riderPin.setLatLng([lat, lng]);
+        } else {
+            riderPin = L.marker([lat, lng], { icon: icon, zIndexOffset: 1000 }).addTo(leafletMap)
+                .bindTooltip('You (Live GPS)', { direction: 'top', className: 'pin-label' });
+        }
+    };
+
+    window.recenterRider = function () {
+        if (leafletMap) {
+            leafletMap.invalidateSize(true);
+            leafletMap.setView([lastRiderLat, lastRiderLng], 15);
+        }
+    };
+
+    function drawOsrmLeg(fromLat, fromLng, toLat, toLng, styleObj, assignFn) {
+        const url = `https://router.project-osrm.org/route/v1/driving/${fromLng},${fromLat};${toLng},${toLat}?overview=full&geometries=geojson`;
+        fetch(url)
+            .then(r => r.json())
+            .then(data => {
+                if (data && data.routes && data.routes.length > 0) {
+                    const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
+                    assignFn(L.polyline(coords, styleObj).addTo(leafletMap));
+                } else {
+                    assignFn(L.polyline([[fromLat, fromLng], [toLat, toLng]], styleObj).addTo(leafletMap));
+                }
+            })
+            .catch(() => {
+                assignFn(L.polyline([[fromLat, fromLng], [toLat, toLng]], styleObj).addTo(leafletMap));
+            });
+    }
+
+    /**
+     * Renders Rider (Live), Pickup (Green), and Drop (Red) pins + OSRM 2-leg routes + fitBounds.
+     * stage: "PREVIEW" | "HEADING_TO_PICKUP" | "OUT_FOR_DELIVERY"
+     */
+    window.showDeliveryRoute = function (rLat, rLng, pLat, pLng, pAddr, foodInfo, dLat, dLng, dAddr, stage) {
+        if (!leafletMap || typeof L === 'undefined') return;
+        leafletMap.invalidateSize(true);
+
+        window.updateRiderPin(rLat, rLng);
+        if (pickupPin) leafletMap.removeLayer(pickupPin);
+        if (dropPin) leafletMap.removeLayer(dropPin);
+        if (leg1Line) leafletMap.removeLayer(leg1Line);
+        if (leg2Line) leafletMap.removeLayer(leg2Line);
+
+        const pIcon = L.divIcon({
+            className: '',
+            html: '<div class="pickup-badge">P</div>',
+            iconSize: [30, 30], iconAnchor: [15, 15]
+        });
+        pickupPin = L.marker([pLat, pLng], { icon: pIcon }).addTo(leafletMap)
+            .bindTooltip('Pickup: ' + pAddr + ' (' + foodInfo + ')', { permanent: false, direction: 'top', className: 'pin-label' });
+
+        const dIcon = L.divIcon({
+            className: '',
+            html: '<div class="drop-badge">D</div>',
+            iconSize: [30, 30], iconAnchor: [15, 15]
+        });
+        dropPin = L.marker([dLat, dLng], { icon: dIcon }).addTo(leafletMap)
+            .bindTooltip('Drop: ' + dAddr, { permanent: false, direction: 'top', className: 'pin-label' });
+
+        if (stage === 'OUT_FOR_DELIVERY') {
+            drawOsrmLeg(rLat, rLng, dLat, dLng, { color: '#EF4444', weight: 5, opacity: 0.9 }, l => leg2Line = l);
+        } else {
+            drawOsrmLeg(rLat, rLng, pLat, pLng, { color: '#F59E0B', weight: 4.5, dashArray: '8, 8', opacity: 0.92 }, l => leg1Line = l);
+            drawOsrmLeg(pLat, pLng, dLat, dLng, { color: '#10B981', weight: 4.5, opacity: 0.88 }, l => leg2Line = l);
+        }
+
+        const bounds = L.latLngBounds([[rLat, rLng], [pLat, pLng], [dLat, dLng]]);
+        leafletMap.fitBounds(bounds, { padding: [45, 45] });
+    };
+
+    // Compatibility helpers for MapViewController (Donor/Receiver modals)
+    window.initGoogleMaps = function (apiKey) {
+        if (!apiKey) return;
+        const script = document.createElement('script');
+        script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(apiKey) + '&callback=onGoogleMapsReady';
+        script.async = true;
+        document.head.appendChild(script);
+    };
+
+    window.onGoogleMapsReady = function () {
+        if (leafletMap) { leafletMap.remove(); leafletMap = null; }
+        usingGoogle = true;
+        googleMap = new google.maps.Map(document.getElementById('map'), { center: { lat: 12.9716, lng: 77.5946 }, zoom: 12 });
+        if (window.javaBridge && window.javaBridge.onGoogleMapsLoaded) window.javaBridge.onGoogleMapsLoaded();
+    };
+
+    window.addFoodMarker = function (lat, lng, title, details) {
+        if (leafletMap && typeof L !== 'undefined') {
+            L.marker([lat, lng]).addTo(leafletMap).bindPopup('<b>' + title + '</b><br/>' + details);
+        }
+    };
+
+    window.addDeliveryMarker = function (lat, lng, name, details) {
+        if (leafletMap && typeof L !== 'undefined') {
+            L.circleMarker([lat, lng], {
+                radius: 10, color: '#0F766E', fillColor: '#F97316', fillOpacity: 0.95, weight: 3
+            }).addTo(leafletMap).bindPopup('<b>Rider: ' + name + '</b><br/>' + details);
+        }
+    };
+
+    window.setUserLocation = function (lat, lng, label) {
+        if (leafletMap && typeof L !== 'undefined') {
+            leafletMap.invalidateSize(true);
+            leafletMap.setView([lat, lng], 14);
+            if (userMarker) leafletMap.removeLayer(userMarker);
+            userMarker = L.circleMarker([lat, lng], {
+                radius: 9, color: '#1565C0', fillColor: '#42A5F5', fillOpacity: 0.9
+            }).addTo(leafletMap).bindPopup(label || 'Your Location').openPopup();
+        }
+    };
+
+    window.centerMap = function (lat, lng) {
+        window.setUserLocation(lat, lng, 'Selected Coordinates');
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sharebite.controller.ChatbotController"
+            prefWidth="460" prefHeight="560">
+    <top>
+        <HBox styleClass="role-donor-banner" alignment="CENTER_LEFT" spacing="10">
+            <Label text="🤖" style="-fx-font-size: 24px;"/>
+            <VBox>
+                <Label text="ShareBite AI Assistant" styleClass="title-md" style="-fx-text-fill: white;"/>
+                <Label fx:id="modeLabel" text="Online AI + Offline FAQ Ready" style="-fx-text-fill: white; -fx-opacity: 0.9; -fx-font-size: 12px;"/>
+            </VBox>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fx:id="chatScroll" fitToWidth="true">
+            <VBox fx:id="messagesBox" spacing="10">
+                <padding><Insets top="14" right="14" bottom="14" left="14"/></padding>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <bottom>
+        <VBox spacing="8">
+            <padding><Insets top="10" right="12" bottom="12" left="12"/></padding>
+
+            <!-- Quick Reply Buttons -->
+            <HBox spacing="8">
+                <Button text="How do I donate?" onAction="#quickDonate" styleClass="btn-outline"/>
+                <Button text="Find food near me" onAction="#quickFindFood" styleClass="btn-outline"/>
+                <Button text="Food safety tips" onAction="#quickSafety" styleClass="btn-outline"/>
+            </HBox>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="inputField" promptText="Ask anything about ShareBite..." HBox.hgrow="ALWAYS" onAction="#handleSend"/>
+                <Button fx:id="sendButton" text="Send" onAction="#handleSend" styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </bottom>
+</BorderPane>
